@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Weather App</title>
+
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico" />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="prefetch" href="media/day1.jpg" />
+    <link rel="prefetch" href="media/day2.jpg" />
+    <link rel="prefetch" href="media/day3.jpg" />
+    <link rel="prefetch" href="media/day4.jpg" />
+    <link rel="prefetch" href="media/day5.jpg" />
+    <link rel="prefetch" href="media/night1.jpg" />
+    <link rel="prefetch" href="media/night2.jpg" />
+    <link rel="prefetch" href="media/night3.jpg" />
+    <link rel="prefetch" href="media/night4.jpg" />
+    <link rel="prefetch" href="media/night5.jpg" />
+    <link rel="prefetch" href="media/rainy1.jpg" />
+    <link rel="prefetch" href="media/rainy2.jpg" />
+    <link rel="prefetch" href="media/rainy3.jpg" />
+    <link rel="prefetch" href="media/rainy4.jpg" />
+    <link rel="prefetch" href="media/rainy5.jpg" />
+    <link rel="prefetch" href="media/cloudy1.jpg" />
+    <link rel="prefetch" href="media/cloudy2.jpg" />
+    <link rel="prefetch" href="media/cloudy3.jpg" />
+    <link rel="prefetch" href="media/cloudy4.jpg" />
+    <link rel="prefetch" href="media/cloudy5.jpg" />
+    <link rel="prefetch" href="icons/loader.gif" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        /* background-image: linear-gradient(rgba(0, 0, 0, 0.5),rgba(0, 0, 0, 0.5)) , url('media/day1.jpg'); */
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+
+        /*
+         Added background-repeat and set it to no-repeat to help prevent the images from duplicating. I added !important to 
+         * background-repeat and background-size in order to place importance on the background images not repeating and
+         * to cover the entire webpage. 
+         */
+        background-repeat: no-repeat !important;
+        background-size: cover !important;
+        background-attachment: fixed;
+
+        height: 100vh;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          height: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <ul class="navbar">
+      <li style="float: left; margin-left: -10px" class="forecast">
+        <a
+          class="repo-link"
+          href="https://github.com/kunal4137/weather-app/"
+          >⛄ Weather Forecast</a
+        >
+      </li>
+      <li><a id="resetBtn" href="#">⟳</a></li>
+      <li>
+        <a href="#">☆<!--★--></a>
+      </li>
+      <li><a href="#">···</a></li>
+      <li>
+        <input
+          spellcheck="false"
+          class="search-city"
+          id="searchCity"
+          type="text"
+          autocomplete="off"
+          placeholder="🔍︎ Search City"
+        />
+      </li>
+    </ul>
+    <h1 class="location-name" id="locationName">Search City...</h1>
+    <div class="weather-card">
+      <div class="weather-header">
+        <div class="temperature-container">
+          <div class="temperature-icon">
+            <img class="imgs-as-icons" src="icons/sunny.png" />
+          </div>
+
+          <div class="temperature-value" id="temperatureValue"></div>
+        </div>
+
+        <h2 class="weather-type" id="weatherType"></h2>
+      </div>
+
+      <div class="weather-grid">
+        <div class="info-card">
+          <p>Feels Like</p>
+          <h3 id="realFeelAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Humidity</p>
+          <h3 id="humidityAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Wind Speed</p>
+          <h3 id="windSpeedAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Wind Direction</p>
+          <h3 id="windDirectionAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Pressure</p>
+          <h3 id="pressureAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Visibility</p>
+          <h3 id="visibilityAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Max Temp</p>
+          <h3 id="maxTemperatureAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Min Temp</p>
+          <h3 id="minTemperatureAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Sunrise</p>
+          <h3 id="sunriseAdditionalValue">-</h3>
+        </div>
+
+        <div class="info-card">
+          <p>Sunset</p>
+          <h3 id="sunsetAdditionalValue">-</h3>
+        </div>
+      </div>
+    </div>
+
+    <br />
+
+    <div class="daily-forecast">
+      <h2 class="daily-forecast-label">Daily Forecast</h2>
+
+      <div id="forecast-container" class="forecast-container">
+        <div class="daily-forecast-card">
+          <p class="daily-forecast-date">Fri 27</p>
+          <div class="daily-forecast-logo">
+            <img class="imgs-as-icons" src="icons/sunny.png" />
+          </div>
+          <div class="max-min-temperature-daily-forecast">
+            <span class="max-daily-forecast">37<sup>o</sup>C</span>
+            <span class="min-daily-forecast">25<sup>o</sup>C</span>
+          </div>
+          <p class="weather-type-daily-forecast">Sunny</p>
+        </div>
+
+        <div class="daily-forecast-card">
+          <p class="daily-forecast-date">Fri 27</p>
+          <div class="daily-forecast-logo">
+            <img class="imgs-as-icons" src="icons/sunny.png" />
+          </div>
+          <div class="max-min-temperature-daily-forecast">
+            <span class="max-daily-forecast">37<sup>o</sup>C</span>
+            <span class="min-daily-forecast">25<sup>o</sup>C</span>
+          </div>
+          <p class="weather-type-daily-forecast">Sunny</p>
+        </div>
+
+        <div class="daily-forecast-card">
+          <p class="daily-forecast-date">Fri 27</p>
+          <div class="daily-forecast-logo">
+            <img class="imgs-as-icons" src="icons/sunny.png" />
+          </div>
+          <div class="max-min-temperature-daily-forecast">
+            <span class="max-daily-forecast">37<sup>o</sup>C</span>
+            <span class="min-daily-forecast">25<sup>o</sup>C</span>
+          </div>
+          <p class="weather-type-daily-forecast">Sunny</p>
+        </div>
+
+        <div class="daily-forecast-card">
+          <p class="daily-forecast-date">Fri 27</p>
+          <div class="daily-forecast-logo">
+            <img class="imgs-as-icons" src="icons/sunny.png" />
+          </div>
+          <div class="max-min-temperature-daily-forecast">
+            <span class="max-daily-forecast">37<sup>o</sup>C</span>
+            <span class="min-daily-forecast">25<sup>o</sup>C</span>
+          </div>
+          <p class="weather-type-daily-forecast">Sunny</p>
+        </div>
+
+        <div class="daily-forecast-card">
+          <p class="daily-forecast-date">Fri 27</p>
+          <div class="daily-forecast-logo">
+            <img class="imgs-as-icons" src="icons/sunny.png" />
+          </div>
+          <div class="max-min-temperature-daily-forecast">
+            <span class="max-daily-forecast">37<sup>o</sup>C</span>
+            <span class="min-daily-forecast">25<sup>o</sup>C</span>
+          </div>
+          <p class="weather-type-daily-forecast">Sunny</p>
+        </div>
+
+        <div class="daily-forecast-card">
+          <p class="daily-forecast-date">Fri 27</p>
+          <div class="daily-forecast-logo">
+            <img class="imgs-as-icons" src="icons/sunny.png" />
+          </div>
+          <div class="max-min-temperature-daily-forecast">
+            <span class="max-daily-forecast">37<sup>o</sup>C</span>
+            <span class="min-daily-forecast">25<sup>o</sup>C</span>
+          </div>
+          <p class="weather-type-daily-forecast">Sunny</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <br /><br /><br /><br /><br />
+  </body>
+</html>
